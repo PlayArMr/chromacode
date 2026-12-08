@@ -108,11 +108,8 @@ Ideas, experiments, suggestions and constructive criticism are welcome!
 Feel free to explore the code and open an issue if you find something interesting.
 
 ## Author
-
-**Mrudul Kulkarni**
+PlayArMr
 
 GitHub: https://github.com/PlayArMr
 
 ---
-
-*What if text could be seen, rather than just read?*
