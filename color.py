@@ -36,7 +36,7 @@ def main():
     }
 
     text = input("Enter String of Text to convert to Chromacode:")
-    PAD = (3, 3, 3)    # filler character for unused slots
+    PAD = (0, 7, 0)    # filler character for unused slots
 
     # one 3-tuple per character, unknown characters become '?'
     chars = [TABLE.get(ch, TABLE["?"]) for ch in text]
