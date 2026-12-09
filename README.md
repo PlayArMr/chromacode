@@ -1,4 +1,5 @@
 # Chromacode
+<img width="544" height="544" alt="chromacode" src="https://github.com/user-attachments/assets/5b6522ba-d99d-4114-9424-57d2c22680d6" />
 
 ### Text, represented through colours.
 
