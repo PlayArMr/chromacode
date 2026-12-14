@@ -76,7 +76,7 @@ pip install colorama
 ### Running Chromacode
 
 ```bash
-python color.py
+python src/color.py
 ```
 
 Enter your text when prompted.

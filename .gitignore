@@ -1,3 +1,5 @@
-Add-Content .gitignore "`nwtf.py`nchromacode.png"
-wtf.py
-chromacode.png
+__pycache__/
+*.py[cod]
+experiments/wtf.py
+output/chromacode.png
+
