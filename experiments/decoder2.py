@@ -1,5 +1,9 @@
+from pathlib import Path
 import cv2
 import numpy as np
+
+DEBUG_DIR = Path(__file__).resolve().parents[1] / "output" / "debug"
+DEBUG_DIR.mkdir(parents=True, exist_ok=True)
 
 path = input("Image path:\n").strip('"')
 bgr = cv2.imread(path)
@@ -17,8 +21,8 @@ mask = ((s > 120) & (v > 100)).astype(np.uint8) * 255
 kernel = np.ones((9, 9), np.uint8)
 blob = cv2.dilate(mask, kernel, iterations=2)
 
-cv2.imwrite("sat_raw.png", mask)
-cv2.imwrite("sat_blob.png", blob)
+cv2.imwrite(str(DEBUG_DIR / "sat_raw.png"), mask)
+cv2.imwrite(str(DEBUG_DIR / "sat_blob.png"), blob)
 
 # bonus: find the biggest blob and report its bounding box
 contours, _ = cv2.findContours(blob, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
@@ -30,4 +34,4 @@ print("biggest blob:", x, y, w, hgt)
 
 dbg = bgr.copy()
 cv2.rectangle(dbg, (x, y), (x + w, y + hgt), (255, 255, 255), 1)
-cv2.imwrite("sat_debug.png", dbg)
+cv2.imwrite(str(DEBUG_DIR / "sat_debug.png"), dbg)

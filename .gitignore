@@ -1,5 +1,5 @@
 __pycache__/
 *.py[cod]
 experiments/wtf.py
-output/chromacode.png
+output/rendered/chromacode.png
 

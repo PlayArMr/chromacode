@@ -18,7 +18,7 @@ RGB = {
 CELL_W = 32
 CELL_H = 32
 PAD = (0, 7, 0)  # not in the table, so the decoder can tell it's padding
-DEFAULT_OUTPUT = Path(__file__).resolve().parent.parent / "output" / "chromacode.png"
+DEFAULT_OUTPUT = Path(__file__).resolve().parents[2] / "output" / "rendered" / "chromacode.png"
 
 # The 95 printable ASCII characters (space through ~), same as the table
 PRINTABLE = [chr(i) for i in range(32, 127)]
@@ -66,6 +66,7 @@ def generate_png(text, filename=DEFAULT_OUTPUT):
     text = sanitize(text)
     text = add_checksum(text)
 
+
     chars = [TABLE[ch] for ch in text]
     n = len(chars)
 
@@ -108,6 +109,9 @@ def generate_png(text, filename=DEFAULT_OUTPUT):
     output_path = Path(filename)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     img.save(output_path)
+
+    txt = "\n".join(" ".join("WRGBCMY."[c] for c in row) for row in rows)
+    output_path.with_suffix(".txt").write_text(txt + "\n")
 
     print(f"Chromacode generated: {output_path}")
     print(f"Grid dimensions: {width} x {height}")
